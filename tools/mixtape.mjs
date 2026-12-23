@@ -63,7 +63,11 @@ try {
   }
   const oldPlaylist = previousPlaylist()
 
-  for (const [index, file] of tracks.entries()) {
+  // Refresh metadata in listening order, while new imports use the supplied order.
+  const order = oldPlaylist.map(track => track.file)
+  const refresh = !inputs.length && order.length === tracks.length && tracks.every(file => order.includes(file))
+  const slots = refresh ? order : tracks
+  for (const [index, file] of slots.entries()) {
     const target = join(folder, file + '.mp3')
     const output = join(stage, file + '.mp3')
     const input = inputs[index]

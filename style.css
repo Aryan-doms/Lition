@@ -42,6 +42,7 @@ img, svg { display: block }
   grid-template-rows: 1fr auto;
   height: 100vh;
   height: 100svh;
+  height: 100dvh;
   min-height: max(360px, 38vw);
   overflow: hidden;
   isolation: isolate;

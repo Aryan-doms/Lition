@@ -459,21 +459,24 @@ function setupPocket(deck) {
     deck.classList.remove('dragging')
     arrange(index)
   }
-  // Consume sideways gestures only. Ignore the momentum tail after each cover.
-  let lastWheel = -Infinity, distance = 0, stepped = false
-  deck.addEventListener('wheel', event => {
+  // A continuous sideways swipe can move several covers without moving the pointer.
+  let lastWheel = -Infinity, distance = 0, threshold = 32
+  $('#pocket').addEventListener('wheel', event => {
     const dx = event.deltaX
     if (drag || event.ctrlKey || event.metaKey || !dx || Math.abs(dx) <= Math.abs(event.deltaY)) return
     if (event.cancelable) event.preventDefault()
-    if (event.timeStamp - lastWheel > 150 || dx * distance < 0) {
+    if (event.timeStamp - lastWheel > 110 || dx * distance < 0) {
       distance = 0
-      stepped = false
+      threshold = 32
     }
     lastWheel = event.timeStamp
-    distance += dx * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? deck.clientWidth : 1)
-    if (stepped || Math.abs(distance) < 32) return
-    stepped = true
-    select(index + Math.sign(distance), deck.contains(document.activeElement))
+    const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? deck.clientWidth : 1
+    distance += dx * unit
+    if (Math.abs(distance) < threshold) return
+    const next = clamp(index + Math.sign(distance))
+    distance = 0
+    threshold = Math.max(100, items[index].offsetWidth * .45)
+    if (next !== index) select(next, deck.contains(document.activeElement))
   }, {passive:false})
   deck.addEventListener('keydown', event => {
     if (event.altKey || event.metaKey || event.ctrlKey) return
