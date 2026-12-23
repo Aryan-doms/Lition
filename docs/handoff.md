@@ -1,6 +1,6 @@
 # Lition handoff · 23 December 2026 · scrolling navigation and one-click Search
 
-Local demo in /Users/aryan/listen. Start with [README](../README.md), [rules](../RULES.md), [design](../DESIGN.md) and [feedback](../MISTAKES.md). The pre-removal snapshot is in docs/archive/inline-search. An older handoff, markup, CSS and shop script are in docs/archive/clock. The inline-album.js file there is an intermediate Apple embed experiment. Older collection work is in docs/archive/collection. Keep work local. No checkout, payment or deployment.
+Local demo in /Users/aryan/listen. Start with [README](../README.md), [rules](../RULES.md), [design](../DESIGN.md) and [feedback](../MISTAKES.md). The pre-removal snapshot is in docs/archive/inline-search. An older handoff, markup, CSS and shop script are in docs/archive/clock. The inline-album.js file there is an intermediate Apple embed experiment. Older collection work is in docs/archive/collection. No checkout or payment. Source is on GitHub; Vercel project connection is pending account authorization.
 
 ## What changed
 
@@ -104,5 +104,6 @@ U48 · 23 December 2026. Desktop Listen in style.css reserves the footer height 
 ## Vercel static hosting · 23 December 2026
 
 - Added `vercel.json` to run `npm run build` and serve `dist`. The site remains static; no application code was changed. The private local Mixtape files and generated playlist are excluded from Git.
+- Initialized the Git repository and pushed all tracked source to `https://github.com/Aryan-doms/Lition` on `main` (initial commit `07b095628dfed3dad3fb6d01305e44281626beba`). The working tree is clean and the branch tracks `origin/main`.
 - `npm run build` completed and wrote `dist`. `npm test` has one failing existing guide-layout assertion in `tools/site.test.mjs:782`; the remaining tests passed. No code was changed to address this unrelated assertion.
-- The Vercel project has not yet been created or connected. No Vercel MCP tools were exposed in this session, and the dashboard opened signed out. Authenticate with Vercel and grant the GitHub integration access to `Aryan-doms/Lition` to finish connecting the repository.
+- The Vercel project has not yet been created or connected. No Vercel MCP tools were exposed in this session, and the dashboard opened signed out. Computer Use could not be enabled while this chat was unattended. To finish, enable it with `/computer on`, sign into GitHub/Vercel and grant Vercel access to `Aryan-doms/Lition`.
