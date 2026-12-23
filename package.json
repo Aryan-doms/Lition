@@ -1,0 +1,14 @@
+{
+  "name": "lition",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "mixtape": "node tools/mixtape.mjs",
+    "dev": "node tools/server.mjs",
+    "start": "node tools/server.mjs",
+    "build": "node tools/build.mjs",
+    "preview": "node tools/server.mjs --preview",
+    "test": "node --test tools/*.test.mjs"
+  }
+}

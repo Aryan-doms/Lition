@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.DS_Store
+*.log
+
+local-mixtape/*.mp3
+local-mixtape/*.m4a
+local-mixtape/playlist.js
+local-mixtape/*.part
+local-mixtape/.tools/
+local-mixtape/.stage-*/

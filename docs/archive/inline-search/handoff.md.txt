@@ -1,0 +1,56 @@
+# Lition handoff · 23 December 2026 · fast scrolling and local Mixtape
+
+Local demo in /Users/aryan/listen. Start with [README](../README.md), [rules](../RULES.md), [design](../DESIGN.md) and [feedback](../MISTAKES.md). The prior handoff, markup, CSS and shop script are in docs/archive/clock. The inline-album.js file there is an intermediate Apple embed experiment. Older collection work is in docs/archive/collection. Keep work local. No checkout, payment or deployment.
+
+## What changed
+
+1. The seven items below the wordmark now drive a compact purchase strip. Select a cover, follow its details link or use the bag icon. The image compresses and flies to the fixed header bars. Reduced motion updates the count without the flight.
+2. The bars are the cart button at all times. They animate with the native audio state, never toggle playback, and display total units. The drawer supports adding, reducing or removing a line. Prices are sample Indian rupee values in shop.js. Only item IDs and quantities are stored under lition.cart.v1, with a session fallback if storage is blocked. The origin may differ between file and HTTP.
+3. Open [product.html](../product.html) for the L–01, or follow an item on the homepage. Product detail uses #product- plus the selected item ID in index.html to avoid unloading the active audio. The L–01 has Front, In hand and Up close views. The three face buttons and ridged wheel are usable on Front. The seven small images link to all seven details.
+4. About uses a stacked wheel with 07:12, 13:40 and 23:08. Removed captions and time-of-day labels. On wide screens the photo owns a fixed square grid track on the right. The portrait layout places it below. Sticky travel is the section height minus the composition height. The computed top offset sets the scroll origin. Each third selects a different scene. Clicking or using Up, Down, Home or End selects immediately and aligns to the middle of that third. Reduced motion disables pinning and scroll-driven selection. Single shared gaps replace compounded section padding.
+5. Light is the default. The half circle saves lition.theme separately from the cart. An early script restores it before paint. The base switches from ivory to warm charcoal across home, details, cart, waveform and footer. The sky retains dark controls. Existing photographs, music and the opening composition are unchanged.
+6. The three device tabs are now Mixtape, Files and Search. Search offers Apple and Audius. No video links. Read the behavior below before changing provider logic.
+
+## Fast scroll and replacement tape · 23 December 2026
+
+- About previously gave the three scenes 88svh of travel combined. It now uses 165svh clamped to 660–2400px, with the same sticky composition. Three invisible snap positions at 1/6, 1/2 and 5/6 of the travel line up with direct selection. CSS proximity snapping with always stops applies to the homepage when motion is enabled. No extra padding or visible controls were added.
+- In shop.js the passive wheel listener groups same-direction events less than 145ms apart for up to 620ms. If a burst would pass the first scene it reaches, correct the scroll to its center. A new direction or gesture is free to continue. Pointer and keyboard actions clear the limit. No wheel event is canceled. The cart, song list, zoom gestures and reduced motion skip it.
+- Requested replacement order is Taylor Swift’s [I Knew It, I Knew You](https://www.youtube.com/watch?v=SzJXikN_4wA), [The Alchemy](https://www.youtube.com/watch?v=dc6lluyZA8A) and [Call It What You Want](https://www.youtube.com/watch?v=hK-N297-aOI). The original single was chosen for the Toy Story 5 song. These are source references, with no outgoing links in the player.
+- **No Taylor Swift audio downloaded.** The shell could not resolve the YouTube or PyPI hosts. yt-dlp was absent and the project-local pip install failed. No matching audio was found in the project, the targeted local music paths or Library searches. Serving the working demo still plays the three original songs. No substitutes were labeled as the requested recordings.
+- tools/mixtape.mjs is the optional npm run mixtape command. It checks for existing MP3s under local-mixtape, can take three audio paths, or tries yt-dlp when download access is available. The manifest is generated only after successful decoding and waveform calculation. main.js reads it on reload. The loopback server permits the four local filenames, and tools/build.mjs writes an empty override in dist so the demo originals stay portable. Private MP3s, staging files and the virtual environment are ignored by Git.
+
+## Source map
+
+| Path | Purpose |
+| --- | --- |
+| index.html | Homepage and product markup, cart dialog, inline preview, theme toggle, cart icon and physical controls |
+| style.css | Hero, theme palettes, wheel and three prints, cover transforms, drawer, product image crop and button positions |
+| main.js | Slot intro, hero alignment, native player and queues, search, inline preview, selection and gestures |
+| shop.js | Product IDs and sample prices in cover order, cart persistence, image flight, product routes, theme and daily sequence. Loaded after main.js |
+| assets/upright.webp | Original 2061×763 train window image. Hero keys span x 907–1148 and y 547–602, split at 78, 86 and 77 pixels |
+| assets/front.webp | 1024×1536 product front. Clipped to an outline in a square stage. Check the key row and wheel after any crop changes |
+| assets/kitchen.webp and assets/daily.webp | Morning, record shop and bedside images. Daily contains two adjacent squares |
+| assets/pocket.webp and assets/side-b.webp | The original accessory contact sheets. See [photography notes](photography.md) for all prompts, references and exports |
+| product.html and pocket.html | Direct-entry links to the product and collection routes |
+| tools/score.mjs | Optional offline FFmpeg renderer for the original tracks and matching waves.js |
+| tools/build.mjs and tools/server.mjs | Static build and local loopback server including product.html and shop.js. Edit sources before building |
+| tools/site.test.mjs | Node simulation of DOM, audio, API calls, animations, storage, gestures and viewport geometry |
+
+Do not reorder products independently of the seven covers. The cover code emits pocketchange. shop.js reads the selected cover and updates the purchase strip. The route keeps the selected cover, product, cart and native playback in the same document. The receipt count and prices are calculated from quantities, with a limit of 99 per line in this demo.
+
+## Playback
+
+Window Seat, After Hours and Soft Focus are local MP3s of 48, 56 and 60 seconds. Adjust initial HTML, metadata and envelopes together if they change. Files uses object URLs until reload. Audius can play available full streams via tracks/{id}/stream. Select Audius in Search with a blank query to see trending tracks. Requests start after user interaction. New searches cancel outstanding work. Choosing an actual song changes the queue. Clicking a selected row pauses or resumes it.
+
+When opening index.html as a file, Search now defaults to Audius so the physical controls handle playback. HTTP keeps Apple as the initial catalog. Both remain available from the same menu. Apple lookup uses the Indian storefront of the [iTunes Search API](https://performance-partners.apple.com/search-api) with a callback fallback for cross-origin fetch errors. The API limits raw samples to store promotion. Keep them out of the native queue.
+
+Selecting an Apple result pauses the queue, highlights the row and shows the [Apple Music player](https://artists.apple.com/support/1117-apple-music-marketing-tools) inline in place of the waveform. The song URL uses its numeric ID. The orange key focuses Apple’s controls. Previous and next move between Apple results. The meter and volume follow native audio only. Back to player restores the paused queue. Find on Audius searches for the title plus artist and requires a new selection. Do not assume that a match is the original recording. No keys, proxy, payment service or deployment.
+
+## Verification and remaining review
+
+- Desktop Safari on the local file selected 07:12 at About, then 13:40 and 23:08 on successive Page Down presses. Another press left the sticky area. The direct first time and Listen link both worked. Native scroll simulation returned noWindowsAvailable. High-speed forward/reverse wheel bursts, momentum tails, exits and reduced motion were exercised in tests. Physical trackpad and phone flicks remain unverified.
+- A temporary copy exercised FFmpeg conversion with the three demo MP3s. The resulting durations matched 48, 56 and 60 seconds with 512 points per waveform. A missing second input left the prior manifest unchanged. Test files were removed. Real network downloads remain unverified. The simulated replacement tape test checks silence on load, titles, paths and queue wrap.
+- All 27 offline tests passed under Node 22.11.0. Coverage includes 12 simulated hero crops, store routes, audio and search events, cart persistence, the time wheel with sticky offset, reduced motion, keyboard wrap, palette persistence, file-mode default, Apple selection and the Audius handoff. npm run build succeeded. Compared the six root runtime files and all assets against dist, with no differences.
+- Desktop Safari opened the project directly from disk. Visually checked the full square kitchen image beside the time wheel in light and dark themes. Fixed low contrast on the two fixed controls and checked the result. Safari reported the correct pressed buttons and image descriptions for all three selections. A screenshot still showed the earlier photo while the accessibility tree reported 23:08. The final code skips transitions in hidden tabs. Verify foreground animation timing and portrait layout on a real phone.
+- The live Taylor Swift search returned Love Story. Both album-with-track and song embeds showed a grey music note in local Safari with no Play button. The popup is gone. The cause of the stalled Apple frame is unconfirmed. Find on Audius returned five results including covers and remixes. The selected remix changed Play to Pause, but the timer was still at zero when paused. Audible playback was not established. The last file-mode default change was checked with the automated suite.
+- The environment denied npm run dev on 127.0.0.1 port 5173 with EPERM. Compare the same song in an HTTP preview when loopback is available. Confirm the timer advances and check seeking, system volume, product face clipping, cart focus and the animation endpoint on narrow and ultrawide screens. Keep the direct local file option.

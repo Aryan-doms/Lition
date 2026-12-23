@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 222" stroke="#21221d" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="#f6f2e6">
+  <defs>
+    <pattern id="dots" width="3.7" height="3.7" patternUnits="userSpaceOnUse" patternTransform="rotate(25)"><circle cx="2" cy="2" r=".9" fill="#21221d" stroke="none"/></pattern>
+    <pattern id="ribs" width="1" height="3.3" patternUnits="userSpaceOnUse"><path d="M0 0h1" stroke-width="2"/></pattern>
+  </defs>
+  <g transform="matrix(.98 -.24 .31 .91 107 39)">
+    <rect x="3" y="16" width="127" height="187" rx="13" stroke="none" fill="url(#dots)"/>
+    <rect y="8" width="127" height="187" rx="13" fill="#21221d"/>
+    <rect y="6" width="127" height="187" rx="13" fill="url(#dots)"/>
+    <rect x="123" y="29" width="11" height="27" rx="3"/><rect x="123" y="29" width="11" height="27" rx="3" fill="url(#ribs)"/>
+    <rect width="127" height="187" rx="12"/>
+    <rect x="5" y="5" width="117" height="70" rx="8" fill="#21221d"/>
+    <g stroke="none" fill="#f6f2e6" font-family="monospace" font-size="10">
+      <text x="14" y="23">Mixtape</text><path d="M15 40h67v2H15zm0 11h44v2H15zm0 11h88v2H15z"/>
+      <path fill="#f66522" d="M15 29h82v4H15z"/>
+    </g>
+    <path d="M11 149h105a4 4 0 0 1 4 4v19a4 4 0 0 1-4 4H11a4 4 0 0 1-4-4v-19a4 4 0 0 1 4-4z"/>
+    <path fill="#f66522" d="M43 149h41v27H43z"/>
+    <path stroke="none" fill="#21221d" d="M60 155v15l11-7.5zM31 157v11l-7-5.5zm-7 0v11l-7-5.5zm72 0v11l7-5.5zm7 0v11l7-5.5z"/>
+    <g font-family="Helvetica,Arial,sans-serif" stroke="none" fill="#21221d" font-weight="bold"><text x="12" y="119" font-size="13" font-style="italic">Lition</text><text x="96" y="119" font-size="8">L-01</text></g>
+    <path d="M52 185h24" stroke-width="3.5"/>
+  </g>
+  <g transform="translate(21 139) rotate(-15)">
+    <path d="M0 7h14V1h15l9 6h19v46H0z" fill="url(#dots)" stroke="none"/>
+    <path d="M0 1h14v-6h15l9 6h19v46H0z"/>
+    <path d="M0 2v45h13V2z" fill="#21221d"/>
+    <path stroke-width="10" stroke-dasharray="3 2" d="M48 6v37"/>
+    <text transform="translate(29 39) rotate(-90)" stroke="none" fill="#21221d" font-family="Helvetica,Arial" font-size="10" font-weight="bold">microSD</text>
+    <path stroke-dasharray="4 5" d="M62 3h51M62 44h51"/>
+  </g>
+</svg>

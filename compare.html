@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lition — Compare the three designs</title>
+  <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
+  <style>
+    * {box-sizing:border-box}
+    body {margin:0; height:100dvh; background:#d8d5cc; font:15px "Helvetica Neue",Helvetica,sans-serif; display:flex; flex-direction:column;align-items:center}
+    nav {width:100%; display:flex; align-items:center; gap:clamp(14px,2.4vw,52px); padding:0 3vw; background:#191917; color:#fffdf6}
+    nav b {font-size:23px;font-style:italic; letter-spacing:-.08em; margin-right:auto}
+    a,button {cursor:pointer; background:none; border:0; padding:17px 0; color:inherit; font:inherit; letter-spacing:-.03em; white-space:nowrap;text-decoration:none}
+    a[aria-current],button[aria-pressed=true] {color:#ff9052; box-shadow:inset 0 -2px}
+    a:hover,button:hover {text-decoration:underline; text-underline-offset:4px}
+    button {margin-left:auto}
+    iframe {flex:1; width:100%; min-height:0; border:0;background:#f5f3ea}
+    body.phone iframe {width:min(100%,390px)}
+    @media(max-width:740px) {nav {justify-content:space-evenly;font-size:14px;gap:8px} b, button {display:none}}
+  </style>
+</head>
+<body>
+  <nav aria-label="Compare designs">
+    <b>Lition</b>
+    <a href="#manual">Manual</a>
+    <a href="#details">Close-ups</a>
+    <a href="#charge">One charge</a>
+    <button aria-pressed="false">Phone width</button>
+    <a href="./index.html#inside" target="_blank">Homepage</a>
+  </nav>
+  <iframe title="Lition homepage design preview"></iframe>
+  <script>
+    const frame = document.querySelector('iframe')
+    const links = Array.from(document.querySelectorAll('a[href^="#"]'))
+    const size = document.querySelector('button')
+    let revision = Date.now()
+    function preview() {
+      const selected = links.find(a => a.hash === location.hash) || links[0]
+      for (const a of links) {
+        if (a === selected) a.setAttribute('aria-current','page')
+        else a.removeAttribute('aria-current')
+      }
+      frame.src = './index.html?study=' + selected.hash.slice(1) + '&review=' + (++revision) + '#inside'
+    }
+    size.onclick = () => {
+      size.setAttribute('aria-pressed',document.body.classList.toggle('phone'))
+      preview()
+    }
+    links.forEach(a => a.onclick = () => { if (a.hash === location.hash) preview() })
+    addEventListener('hashchange',preview)
+    preview()
+  </script>
+</body>
+</html>
