@@ -1,4 +1,4 @@
-# Track only the homepage, its runtime dependencies, README, and Vercel build inputs.
+# Track the homepage, runtime dependencies, Mixtape workflow, tests, and build inputs.
 *
 !/.gitignore
 !/README.md
@@ -11,6 +11,11 @@
 !/style.css
 !/vercel.json
 !/assets/
+!/assets/mixtape/
+!/assets/mixtape/playlist.js
+!/assets/mixtape/track-1.mp3
+!/assets/mixtape/track-2.mp3
+!/assets/mixtape/track-3.mp3
 !/assets/after-hours.mp3
 !/assets/crossiont.png
 !/assets/daily.webp
@@ -29,3 +34,6 @@
 !/assets/window-seat.mp3
 !/tools/
 !/tools/build.mjs
+!/tools/mixtape.mjs
+!/tools/server.mjs
+!/tools/site.test.mjs

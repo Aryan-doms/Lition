@@ -1,4 +1,4 @@
-import { cp, mkdir, writeFile } from 'node:fs/promises'
+import { cp, mkdir, rm } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 
 const root = new URL('../', import.meta.url)
@@ -7,7 +7,5 @@ await mkdir(out, { recursive: true })
 for (const name of ['index.html', 'shop.js', 'studies.js', 'studies.css', 'style.css', 'main.js', 'assets']) {
   await cp(new URL(name, root), new URL(name, out), { recursive: true })
 }
-// The optional private tape belongs only to the working directory.
-await mkdir(new URL('local-mixtape/',out), {recursive:true})
-await writeFile(new URL('local-mixtape/playlist.js',out),'// Use the original three recordings.\n')
+await rm(new URL('local-mixtape/', out), { recursive: true, force: true })
 console.log('Static site built at', fileURLToPath(out))

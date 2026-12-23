@@ -214,7 +214,7 @@ async function play() {
   }
 }
 function fileSource(track) {
-  return (track.wave ? './local-mixtape/' : './assets/') + track.file + '.mp3'
+  return track.src || ((track.wave ? './local-mixtape/' : './assets/') + track.file + '.mp3')
 }
 function selectTrack(list, index) {
   audio.pause()
