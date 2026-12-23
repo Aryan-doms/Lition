@@ -47,7 +47,7 @@ Node 22.11.0 was used for the development scripts. They have no package dependen
 | `npm run preview` | Serve dist on the same loopback address after stopping the dev server |
 | `node tools/score.mjs` | Optional. Re-render the music and matching waveforms using FFmpeg with libmp3lame. Overwrites the three MP3s and waves.js |
 
-The **dist** folder is ready for a static host when wanted. No deployment was performed.
+Vercel builds the static site with `npm run build` and serves **dist**. The project is connected to the GitHub `main` branch, so pushes deploy automatically. Open the live [Lition site](https://lition.vercel.app/).
 
 ## Continue with another model
 
